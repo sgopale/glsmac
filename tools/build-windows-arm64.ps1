@@ -23,7 +23,7 @@ if ((Get-FileHash $toolchainArchive -Algorithm SHA256).Hash -ne $toolchainSha256
     throw "The llvm-mingw archive does not match its SHA-256 digest."
 }
 Expand-Archive -Path $toolchainArchive -DestinationPath $toolchainDir -Force
-$toolchainBin = Join-Path $toolchainDir "$toolchainName/bin"
+$toolchainBin = (Join-Path $toolchainDir "$toolchainName/bin").Replace('\', '/')
 $env:PATH = "$toolchainBin;$env:PATH"
 
 & aarch64-w64-mingw32-clang++ --version
@@ -35,7 +35,7 @@ if ($LASTEXITCODE -ne 0) {
     "-DCMAKE_C_COMPILER=$toolchainBin/aarch64-w64-mingw32-clang.exe" `
     "-DCMAKE_CXX_COMPILER=$toolchainBin/aarch64-w64-mingw32-clang++.exe" `
     "-DCMAKE_RC_COMPILER=$toolchainBin/aarch64-w64-mingw32-windres.exe" `
-    -DCMAKE_BUILD_TYPE=PortableARM64 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    -DCMAKE_BUILD_TYPE=PortableARM64 "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 if ($LASTEXITCODE -ne 0) {
     throw "CMake configuration failed."
 }
