@@ -57,7 +57,7 @@ types::Font* FreeType::LoadFontImpl( const std::string& name, const std::vector<
 		sz = bitmap->width * bitmap->height;
 		if ( sz > 0 ) {
 			bitmap->data = (unsigned char*)malloc( sz );
-			memcpy( ptr( bitmap->data, 0, sz ), g->bitmap.buffer, sz );
+			memcpy( GLSMAC_PTR( bitmap->data, 0, sz ), g->bitmap.buffer, sz );
 		}
 		else {
 			bitmap->data = nullptr;

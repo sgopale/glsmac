@@ -74,7 +74,7 @@ const bool Texture::Resize( const size_t width, const size_t height ) {
 		m_aspect_ratio = m_height / m_width;
 
 		m_bitmap = (unsigned char*)malloc( m_bitmap_size );
-		memset( ptr( m_bitmap, 0, m_bitmap_size ), 0, m_bitmap_size );
+		memset( GLSMAC_PTR( m_bitmap, 0, m_bitmap_size ), 0, m_bitmap_size );
 	}
 	else {
 		m_bitmap = nullptr;
@@ -112,7 +112,7 @@ const std::string& Texture::GetFilename() const {
 void Texture::SetPixel( const size_t x, const size_t y, const Color::rgba_t& rgba ) {
 	ASSERT( x < m_width, "SetPixel x overflow ( " + std::to_string( x ) + " >= " + std::to_string( m_width ) + " )" );
 	ASSERT( y < m_height, "SetPixel y overflow ( " + std::to_string( y ) + " >= " + std::to_string( m_height ) + " )" );
-	memcpy( ptr( m_bitmap, ( y * m_width + x ) * m_bpp, sizeof( rgba ) ), &rgba, sizeof( rgba ) );
+	memcpy( GLSMAC_PTR( m_bitmap, ( y * m_width + x ) * m_bpp, sizeof( rgba ) ), &rgba, sizeof( rgba ) );
 }
 
 void Texture::SetPixel( const size_t x, const size_t y, const Color& color ) {
@@ -126,12 +126,12 @@ void Texture::SetPixelMaybe( const ssize_t x, const ssize_t y, const Color& colo
 }
 
 void Texture::SetPixelAlpha( const size_t x, const size_t y, const uint8_t alpha ) {
-	memcpy( ptr( m_bitmap, ( y * m_width + x ) * m_bpp + 3, sizeof( alpha ) ), &alpha, sizeof( alpha ) );
+	memcpy( GLSMAC_PTR( m_bitmap, ( y * m_width + x ) * m_bpp + 3, sizeof( alpha ) ), &alpha, sizeof( alpha ) );
 }
 
 const Color::rgba_t Texture::GetPixel( const size_t x, const size_t y ) const {
 	Color::rgba_t rgba;
-	memcpy( &rgba, ptr( m_bitmap, ( y * m_width + x ) * m_bpp, sizeof( rgba ) ), sizeof( rgba ) );
+	memcpy( &rgba, GLSMAC_PTR( m_bitmap, ( y * m_width + x ) * m_bpp, sizeof( rgba ) ), sizeof( rgba ) );
 	return rgba;
 }
 
@@ -168,7 +168,7 @@ void Texture::Fill( const size_t x1, const size_t y1, const size_t x2, const siz
 	const uint32_t rgba = color.GetRGBA();
 	for ( auto y = y1 ; y <= y2 ; y++ ) {
 		for ( auto x = x1 ; x <= x2 ; x++ ) {
-			memcpy( ptr( m_bitmap, ( y * m_width + x ) * m_bpp, sizeof( rgba ) ), &rgba, sizeof( rgba ) );
+			memcpy( GLSMAC_PTR( m_bitmap, ( y * m_width + x ) * m_bpp, sizeof( rgba ) ), &rgba, sizeof( rgba ) );
 		}
 	}
 }
@@ -553,7 +553,7 @@ void Texture::AddFrom( const types::texture::Texture* source, add_flag_t flags, 
 			ASSERT( dx <= w, "dx > w" );
 			ASSERT( dy >= 0, "dy < 0" );
 			ASSERT( dy <= h, "dy > h" );
-			to = ptr( m_bitmap, ( ( dy + dest_y ) * m_width + ( dx + dest_x ) ) * m_bpp, m_bpp );
+			to = GLSMAC_PTR( m_bitmap, ( ( dy + dest_y ) * m_width + ( dx + dest_x ) ) * m_bpp, m_bpp );
 
 			if ( is_pixel_needed && ( flags & types::texture::AM_KEEP_TRANSPARENCY ) ) {
 				// don't overwrite transparent pixels
@@ -616,7 +616,7 @@ void Texture::AddFrom( const types::texture::Texture* source, add_flag_t flags, 
 				ASSERT( sx <= x2, "sx > x2" );
 				ASSERT( sy >= y1, "sy < y1" );
 				ASSERT( sy <= y2, "sy > y2" );
-				from = ptr( source->m_bitmap, ( ( sy ) * source->m_width + ( sx ) ) * m_bpp, m_bpp );
+				from = GLSMAC_PTR( source->m_bitmap, ( ( sy ) * source->m_width + ( sx ) ) * m_bpp, m_bpp );
 
 #ifdef DEBUG
 				{
@@ -798,11 +798,11 @@ void Texture::RepaintFrom( const types::texture::Texture* original, const repain
 	for ( size_t y = 0 ; y < m_height ; y++ ) {
 		for ( size_t x = 0 ; x < m_width ; x++ ) {
 			const auto idx = ( y * m_width + x ) * m_bpp;
-			memcpy( &rgba, ptr( original->m_bitmap, idx, m_bpp ), m_bpp );
+			memcpy( &rgba, GLSMAC_PTR( original->m_bitmap, idx, m_bpp ), m_bpp );
 			if ( ( rule_it = rules.find( rgba ) ) != rules.end() ) {
 				rgba = rule_it->second;
 			}
-			memcpy( ptr( m_bitmap, idx, m_bpp ), &rgba, m_bpp );
+			memcpy( GLSMAC_PTR( m_bitmap, idx, m_bpp ), &rgba, m_bpp );
 		}
 	}
 
@@ -819,7 +819,7 @@ void Texture::ColorizeFrom( const types::texture::Texture* original, const types
 	for ( size_t y = 0 ; y < m_height ; y++ ) {
 		for ( size_t x = 0 ; x < m_width ; x++ ) {
 			const auto idx = ( y * m_width + x ) * m_bpp;
-			memcpy( &rgba, ptr( original->m_bitmap, idx, m_bpp ), m_bpp );
+			memcpy( &rgba, GLSMAC_PTR( original->m_bitmap, idx, m_bpp ), m_bpp );
 			if ( rgba ) {
 				const auto c = types::Color::FromRGBA( rgba );
 				if ( !c.value.red && !c.value.green && !c.value.blue ) {
@@ -828,7 +828,7 @@ void Texture::ColorizeFrom( const types::texture::Texture* original, const types
 				else {
 					rgba = ( c * color ).GetRGBA();
 				}
-				memcpy( ptr( m_bitmap, idx, m_bpp ), &rgba, m_bpp );
+				memcpy( GLSMAC_PTR( m_bitmap, idx, m_bpp ), &rgba, m_bpp );
 			}
 		}
 	}
@@ -844,8 +844,8 @@ void Texture::Rotate() {
 	for ( size_t y = 0 ; y < m_height ; y++ ) {
 		for ( size_t x = 0 ; x < m_width ; x++ ) {
 			memcpy(
-				ptr( new_bitmap, ( y * m_width + x ) * m_bpp, m_bpp ),
-				ptr( m_bitmap, ( x * m_height + y ) * m_bpp, m_bpp ),
+				GLSMAC_PTR( new_bitmap, ( y * m_width + x ) * m_bpp, m_bpp ),
+				GLSMAC_PTR( m_bitmap, ( x * m_height + y ) * m_bpp, m_bpp ),
 				m_bpp
 			);
 		}
@@ -863,8 +863,8 @@ void Texture::FlipV() {
 	for ( size_t y = 0 ; y < m_height ; y++ ) {
 		for ( size_t x = 0 ; x < m_width ; x++ ) {
 			memcpy(
-				ptr( new_bitmap, ( y * m_width + x ) * m_bpp, m_bpp ),
-				ptr( m_bitmap, ( ( m_height - y - 1 ) * m_width + x ) * m_bpp, m_bpp ),
+				GLSMAC_PTR( new_bitmap, ( y * m_width + x ) * m_bpp, m_bpp ),
+				GLSMAC_PTR( m_bitmap, ( ( m_height - y - 1 ) * m_width + x ) * m_bpp, m_bpp ),
 				m_bpp
 			);
 		}
@@ -880,7 +880,7 @@ void Texture::SetAlpha( const float alpha ) {
 	const uint8_t alpha_byte = alpha * 255;
 	for ( size_t y = 0 ; y < m_height ; y++ ) {
 		for ( size_t x = 0 ; x < m_width ; x++ ) {
-			*ptr( m_bitmap, ( y * m_width + x ) * m_bpp + 3, sizeof( alpha_byte ) ) = alpha_byte;
+			*GLSMAC_PTR( m_bitmap, ( y * m_width + x ) * m_bpp + 3, sizeof( alpha_byte ) ) = alpha_byte;
 		}
 	}
 
@@ -893,7 +893,7 @@ void Texture::SetContrast( const float contrast ) {
 		for ( size_t x = 0 ; x < m_width ; x++ ) {
 			for ( size_t b = 0 ; b < 3 ; b++ ) {
 				i = ( y * m_width + x ) * m_bpp + b;
-				*ptr( m_bitmap, i, sizeof( unsigned char ) ) = (unsigned char)floor( std::fmin( 255, (float)m_bitmap[ i ] * contrast ) );
+				*GLSMAC_PTR( m_bitmap, i, sizeof( unsigned char ) ) = (unsigned char)floor( std::fmin( 255, (float)m_bitmap[ i ] * contrast ) );
 			}
 		}
 	}
@@ -962,8 +962,8 @@ unsigned char* Texture::CopyBitmap( const size_t x1, const size_t y1, const size
 	unsigned char* bitmap = (unsigned char*)malloc( w * h * bpp );
 	for ( size_t y = 0 ; y < h ; y++ ) {
 		memcpy(
-			ptr( bitmap, y * wbpp, wbpp ),
-			ptr( m_bitmap, ( ( y1 + y ) * m_width + x1 ) * bpp, wbpp ),
+			GLSMAC_PTR( bitmap, y * wbpp, wbpp ),
+			GLSMAC_PTR( m_bitmap, ( ( y1 + y ) * m_width + x1 ) * bpp, wbpp ),
 			wbpp
 		);
 	}

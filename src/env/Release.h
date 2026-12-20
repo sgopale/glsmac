@@ -9,7 +9,7 @@
 #define NEW( _var, _class, ... ) _var = new _class( __VA_ARGS__ )
 #define NEWV( _var, _class, ... ) auto* _var = new _class( __VA_ARGS__ )
 #define DELETE( _var ) delete _var
-#define ptr( _ptr, _offset, _size ) ( _ptr + (_offset) )
+#define GLSMAC_PTR( _ptr, _offset, _size ) ( _ptr + (_offset) )
 
 #define TEST_OBJECT( _obj )
 #define UNTEST_OBJECT( _obj )

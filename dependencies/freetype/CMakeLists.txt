@@ -8,7 +8,7 @@ SET( FT_DISABLE_BROTLI ON )
 SET( SKIP_INSTALL_ALL ON )
 
 FETCHCONTENT_DECLARE( freetype
-	GIT_REPOSITORY https://gitlab.freedesktop.org/freetype/freetype.git
+	GIT_REPOSITORY https://github.com/freetype/freetype.git
 	GIT_TAG VER-2-14-3
 	)
 

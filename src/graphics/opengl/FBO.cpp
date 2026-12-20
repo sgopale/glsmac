@@ -76,13 +76,13 @@ FBO::FBO( OpenGL* opengl, const size_t width, const size_t height )
 
 	m_opengl->WithBindBuffer(
 		GL_ARRAY_BUFFER, m_vbo, [ this ]() {
-			glBufferData( GL_ARRAY_BUFFER, m_mesh->GetVertexDataSize(), (GLvoid*)ptr( m_mesh->GetVertexData(), 0, m_mesh->GetVertexDataSize() ), GL_STATIC_DRAW );
+			glBufferData( GL_ARRAY_BUFFER, m_mesh->GetVertexDataSize(), (GLvoid*)GLSMAC_PTR( m_mesh->GetVertexData(), 0, m_mesh->GetVertexDataSize() ), GL_STATIC_DRAW );
 		}
 	);
 
 	m_opengl->WithBindBuffer(
 		GL_ELEMENT_ARRAY_BUFFER, m_ibo, [ this ]() {
-			glBufferData( GL_ELEMENT_ARRAY_BUFFER, m_mesh->GetIndexDataSize(), (GLvoid*)ptr( m_mesh->GetIndexData(), 0, m_mesh->GetIndexDataSize() ), GL_STATIC_DRAW );
+			glBufferData( GL_ELEMENT_ARRAY_BUFFER, m_mesh->GetIndexDataSize(), (GLvoid*)GLSMAC_PTR( m_mesh->GetIndexData(), 0, m_mesh->GetIndexDataSize() ), GL_STATIC_DRAW );
 		}
 	);
 

@@ -56,7 +56,7 @@ types::texture::Texture* SDL2::LoadTextureImpl( const std::string& filename, con
 		NEWV( texture, types::texture::Texture, filename, image->w, image->h, flags );
 		texture->SetBitmap( image->pixels );
 		ASSERT( texture->m_bpp == image->format->BitsPerPixel / 8, "unsupported texture bpp" );
-		memcpy( ptr( texture->m_bitmap, 0, texture->m_bitmap_size ), image->pixels, texture->m_bitmap_size );
+		memcpy( GLSMAC_PTR( texture->m_bitmap, 0, texture->m_bitmap_size ), image->pixels, texture->m_bitmap_size );
 		SDL_FreeSurface( image );
 
 		FixTexture( texture ); // some pcx files have strange artifacts that we need to fix procedurally
@@ -134,7 +134,7 @@ void SDL2::FixTransparency( types::texture::Texture* texture ) const {
 	if ( !m_transparent_colors.empty() ) {
 		void* at = nullptr;
 		for ( size_t i = 0 ; i < texture->m_bitmap_size ; i += texture->m_bpp ) {
-			at = ptr( texture->m_bitmap, i, texture->m_bpp );
+			at = GLSMAC_PTR( texture->m_bitmap, i, texture->m_bpp );
 			for ( auto& c : m_transparent_colors ) {
 				if ( !memcmp( at, &c, texture->m_bpp ) ) {
 					memset( at, 0, texture->m_bpp );
@@ -152,7 +152,7 @@ void SDL2::FixYellowShadows( types::texture::Texture* texture ) const {
 	if ( m_fix_yellow_shadows ) {
 		void* at = nullptr;
 		for ( size_t i = 0 ; i < texture->m_bitmap_size ; i += texture->m_bpp ) {
-			at = ptr( texture->m_bitmap, i, texture->m_bpp );
+			at = GLSMAC_PTR( texture->m_bitmap, i, texture->m_bpp );
 			if ( !memcmp( at, &s_yellow_shadow_src, texture->m_bpp ) ) {
 				memcpy( at, &s_yellow_shadow_dst, texture->m_bpp );
 			}

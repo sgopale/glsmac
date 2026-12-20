@@ -4,14 +4,14 @@
 #undef UNICODE
 
 #if !defined(ssize_t)
-#include <BaseTsd.h>
+#include <basetsd.h>
 typedef SSIZE_T ssize_t;
 #endif
 #if !defined(NOMINMAX)
 #define NOMINMAX
 #endif
 
-#include <WinSock2.h>
+#include <winsock2.h>
 
 #define fd_t SOCKET
 typedef long long ptr_int_t;

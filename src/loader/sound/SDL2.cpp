@@ -43,7 +43,7 @@ types::Sound* SDL2::LoadSoundImpl( const std::string& filename ) {
 
 		sound->m_buffer_size = wav_length;
 		sound->m_buffer = (unsigned char*)malloc( sound->m_buffer_size );
-		memcpy( ptr( sound->m_buffer, 0, wav_length ), wav_buffer, wav_length );
+		memcpy( GLSMAC_PTR( sound->m_buffer, 0, wav_length ), wav_buffer, wav_length );
 
 		sound->m_spec.channels = wav_spec.channels;
 		sound->m_spec.format = wav_spec.format;

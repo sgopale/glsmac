@@ -18,7 +18,7 @@ Buffer::Buffer( const std::string& val ) {
 	lenw = val.size();
 	lenr = 0;
 	data = (data_t*)malloc( lenw );
-	memcpy( ptr( data, 0, lenw ), val.data(), lenw );
+	memcpy( GLSMAC_PTR( data, 0, lenw ), val.data(), lenw );
 	dw = data + lenw;
 	dr = data;
 }
@@ -36,7 +36,7 @@ Buffer::Buffer( const Buffer& other ) {
 	if ( other.data ) {
 		data_t* newptr = (data_t*)malloc( lenw );
 		data = newptr;
-		memcpy( ptr( data, 0, lenw ), ptr( other.data, 0, other.lenw ), lenw );
+		memcpy( GLSMAC_PTR( data, 0, lenw ), GLSMAC_PTR( other.data, 0, other.lenw ), lenw );
 	}
 	else {
 		data = nullptr;
@@ -59,8 +59,8 @@ void Buffer::Alloc( uint32_t size ) {
 			//Log( "Allocating " + to_string( allocated_len ) + " bytes" );
 			data = (data_t*)malloc( allocated_len );
 		}
-		dw = ptr( data, lenw, 0 );
-		dr = ptr( data, lenr, 0 );
+		dw = GLSMAC_PTR( data, lenw, 0 );
+		dr = GLSMAC_PTR( data, lenr, 0 );
 	}
 	lenw = new_size;
 }
