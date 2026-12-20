@@ -202,6 +202,18 @@ Game is build correctly however there are problems related to OpenGL currently w
 
 ### Windows
 
+#### Native ARM64 build
+
+On an ARM64 Windows machine, install Git, CMake, Ninja, and PowerShell 7, then run from the repository root:
+
+```powershell
+pwsh -File tools/build-windows-arm64.ps1
+```
+
+The script downloads a pinned, SHA-256-verified ARM64 Windows llvm-mingw toolchain and builds `PortableARM64` with vendored dependencies. It verifies the executable's ARM64 PE32+ header and runs `GLSMAC.exe --version` on the Windows host before packaging.
+
+The fresh package is `out/windows-arm64/glsmac-win-arm64-native.zip`, with a `.sha256` sidecar. Extract the archive and run `GLSMAC.exe`; it includes `GLSMAC_data` and a `build-info.txt` recording the source revision and toolchain. The **Windows ARM64 build** GitHub Actions workflow runs the same script on `windows-11-arm` and uploads the package as `glsmac-win-arm64-native`. This is separate from the previously cross-built package in `dist`.
+
 #### Visual Studio
 
 Building with Visual Studio is recommended for windows. You will need **git** (for example, Git SCM) and **Visual Studio 2022** installed. Use the Visual Studio Installer, select **Desktop development with C++**. Then click **modify**->**individual components** on Visual Studio 2022.
