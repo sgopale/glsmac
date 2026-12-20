@@ -33,7 +33,7 @@ void Sound::GetNextBuffer( uint8_t* buffer, int len ) {
 	ASSERT( len < m_sound->m_buffer_size, "buffer size is smaller than len" );
 
 	if ( m_is_finished || !m_is_active ) {
-		memset( ptr( buffer, 0, len ), 0, len );
+		memset( GLSMAC_PTR( buffer, 0, len ), 0, len );
 		return;
 	}
 
@@ -41,23 +41,23 @@ void Sound::GetNextBuffer( uint8_t* buffer, int len ) {
 	if ( len + m_pos > m_sound->m_buffer_size ) {
 		newlen = m_sound->m_buffer_size - m_pos;
 		//if ( !m_is_repeatable ) { // need to test this first (maybe not needed at all)
-		memset( ptr( buffer, newlen, len - newlen ), 0, len - newlen );
+		memset( GLSMAC_PTR( buffer, newlen, len - newlen ), 0, len - newlen );
 		Stop();
 		//}
 		len = newlen;
 	}
 	if ( m_is_muted ) {
-		memset( ptr( buffer, 0, len ), 0, len );
+		memset( GLSMAC_PTR( buffer, 0, len ), 0, len );
 	}
 	else {
-		memcpy( ptr( buffer, 0, len ), ptr( m_sound->m_buffer, m_pos, len ), len );
+		memcpy( GLSMAC_PTR( buffer, 0, len ), GLSMAC_PTR( m_sound->m_buffer, m_pos, len ), len );
 	}
 	m_pos += len;
 	if ( m_is_finished && m_is_repeatable ) {
 		Rewind();
 
 		// need to test this first (maybe not needed at all)
-		//GetNextBuffer( ptr( buffer, newlen, len - newlen ), newlen );
+		//GetNextBuffer( GLSMAC_PTR( buffer, newlen, len - newlen ), newlen );
 	}
 }
 

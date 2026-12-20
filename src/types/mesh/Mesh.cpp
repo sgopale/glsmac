@@ -31,10 +31,10 @@ Mesh::Mesh( const Mesh& other )
 	, m_is_final( other.m_is_final ) {
 	size_t sz = GetVertexDataSize();
 	m_vertex_data = (uint8_t*)malloc( sz );
-	memcpy( ptr( m_vertex_data, 0, sz ), ptr( other.m_vertex_data, 0, sz ), sz );
+	memcpy( GLSMAC_PTR( m_vertex_data, 0, sz ), GLSMAC_PTR( other.m_vertex_data, 0, sz ), sz );
 	sz = GetIndexDataSize();
 	m_index_data = (uint8_t*)malloc( sz );
-	memcpy( ptr( m_index_data, 0, sz ), ptr( other.m_index_data, 0, sz ), sz );
+	memcpy( GLSMAC_PTR( m_index_data, 0, sz ), GLSMAC_PTR( other.m_index_data, 0, sz ), sz );
 }
 
 Mesh::~Mesh() {
@@ -43,8 +43,8 @@ Mesh::~Mesh() {
 }
 
 void Mesh::Clear() {
-	memset( ptr( m_vertex_data, 0, GetVertexDataSize() ), 0, GetVertexDataSize() );
-	memset( ptr( m_index_data, 0, GetIndexDataSize() ), 0, GetIndexDataSize() );
+	memset( GLSMAC_PTR( m_vertex_data, 0, GetVertexDataSize() ), 0, GetVertexDataSize() );
+	memset( GLSMAC_PTR( m_index_data, 0, GetIndexDataSize() ), 0, GetIndexDataSize() );
 	m_is_final = true;
 }
 
@@ -60,7 +60,7 @@ surface_id_t Mesh::AddSurface( const surface_t& surface ) {
 	ASSERT( !m_is_final, "addsurface on already finalized mesh" );
 	ASSERT( m_surface_i < m_surface_count, "surface out of bounds" );
 	// add triangle
-	memcpy( ptr( m_index_data, m_surface_i * SURFACE_SIZE * sizeof( index_t ), sizeof( surface ) ), &surface, sizeof( surface ) );
+	memcpy( GLSMAC_PTR( m_index_data, m_surface_i * SURFACE_SIZE * sizeof( index_t ), sizeof( surface ) ), &surface, sizeof( surface ) );
 	surface_id_t ret = m_surface_i;
 	m_surface_i++;
 	return ret;
@@ -68,7 +68,7 @@ surface_id_t Mesh::AddSurface( const surface_t& surface ) {
 
 void Mesh::SetVertexCoord( const index_t index, const types::Vec3& coord ) {
 	ASSERT( index < m_vertex_count, "index out of bounds" );
-	memcpy( ptr( m_vertex_data, index * VERTEX_SIZE * sizeof( coord_t ), sizeof( coord ) ), &coord, sizeof( coord ) );
+	memcpy( GLSMAC_PTR( m_vertex_data, index * VERTEX_SIZE * sizeof( coord_t ), sizeof( coord ) ), &coord, sizeof( coord ) );
 	Update();
 }
 
@@ -85,7 +85,7 @@ void Mesh::SetVertexCoord( const index_t index, const Vec2< coord_t >& coord ) {
 void Mesh::SetSurface( const index_t index, const surface_t& surface ) {
 	ASSERT( index < m_surface_count, "surface out of bounds" );
 	// add triangle
-	memcpy( ptr( m_index_data, index * SURFACE_SIZE * sizeof( index_t ), sizeof( surface ) ), &surface, sizeof( surface ) );
+	memcpy( GLSMAC_PTR( m_index_data, index * SURFACE_SIZE * sizeof( index_t ), sizeof( surface ) ), &surface, sizeof( surface ) );
 	Update();
 }
 
@@ -99,7 +99,7 @@ void Mesh::Finalize() {
 
 void Mesh::GetVertexCoord( const index_t index, types::Vec3* coord ) const {
 	ASSERT( index < m_vertex_count, "index out of bounds" );
-	memcpy( ptr( coord, 0, sizeof( types::Vec3 ) ), ptr( m_vertex_data, index * VERTEX_SIZE * sizeof( coord_t ), sizeof( types::Vec3 ) ), sizeof( types::Vec3 ) );
+	memcpy( GLSMAC_PTR( coord, 0, sizeof( types::Vec3 ) ), GLSMAC_PTR( m_vertex_data, index * VERTEX_SIZE * sizeof( coord_t ), sizeof( types::Vec3 ) ), sizeof( types::Vec3 ) );
 }
 
 const size_t Mesh::GetVertexCount() const {

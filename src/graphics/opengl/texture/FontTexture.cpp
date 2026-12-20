@@ -41,7 +41,7 @@ FontTexture::FontTexture( OpenGL* opengl, types::Font* font ) {
 					// convert to RGBA
 					const size_t sz = bitmap->width * bitmap->height;
 					unsigned char* data = (unsigned char*)malloc( sz * 4 );
-					memset( ptr( data, 0, sz * 4 ), 0xff, sz * 4 );
+					memset( GLSMAC_PTR( data, 0, sz * 4 ), 0xff, sz * 4 );
 					for ( auto i = 0 ; i < sz ; i++ ) {
 						data[ i * 4 + 3 ] = bitmap->data[ i ];
 					}

@@ -64,8 +64,8 @@ void Sprite::LoadMesh() {
 
 	m_opengl->WithBindBuffers(
 		m_vbo, m_ibo, [ &mesh ]() {
-			glBufferData( GL_ARRAY_BUFFER, mesh->GetVertexDataSize(), (GLvoid*)ptr( mesh->GetVertexData(), 0, mesh->GetVertexDataSize() ), GL_STATIC_DRAW );
-			glBufferData( GL_ELEMENT_ARRAY_BUFFER, mesh->GetIndexDataSize(), (GLvoid*)ptr( mesh->GetIndexData(), 0, mesh->GetIndexDataSize() ), GL_STATIC_DRAW );
+			glBufferData( GL_ARRAY_BUFFER, mesh->GetVertexDataSize(), (GLvoid*)GLSMAC_PTR( mesh->GetVertexData(), 0, mesh->GetVertexDataSize() ), GL_STATIC_DRAW );
+			glBufferData( GL_ELEMENT_ARRAY_BUFFER, mesh->GetIndexDataSize(), (GLvoid*)GLSMAC_PTR( mesh->GetIndexData(), 0, mesh->GetIndexDataSize() ), GL_STATIC_DRAW );
 		}
 	);
 

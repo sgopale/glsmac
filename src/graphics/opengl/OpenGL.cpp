@@ -395,7 +395,7 @@ void OpenGL::LoadTexture( types::texture::Texture* texture, const bool smoothen 
 						0,
 						GL_RGBA,
 						GL_UNSIGNED_BYTE,
-						ptr( texture->GetBitmap(), 0, texture->GetBitmapSize() )
+						GLSMAC_PTR( texture->GetBitmap(), 0, texture->GetBitmapSize() )
 					);
 
 					const bool use_mipmaps = texture->HasFlag( types::texture::TF_MIPMAPS );
@@ -550,7 +550,7 @@ void OpenGL::LoadTexture( types::texture::Texture* texture, const bool smoothen 
 								h,
 								GL_RGBA,
 								GL_UNSIGNED_BYTE,
-								ptr( bitmap, 0, w * h * 4 )
+								GLSMAC_PTR( bitmap, 0, w * h * 4 )
 							);
 
 							free( bitmap );

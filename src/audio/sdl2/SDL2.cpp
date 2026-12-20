@@ -131,7 +131,7 @@ void SDL2::Mix( Uint8* stream, int len ) {
 	ASSERT( m_is_sound_enabled, "SDL2::Mix() called while sound not enabled" );
 	ASSERT( len == m_buffer_size, "sample type or size mismatch" );
 
-	memset( ptr( m_mix_buffer, 0, m_mix_buffer_size ), 0, m_mix_buffer_size );
+	memset( GLSMAC_PTR( m_mix_buffer, 0, m_mix_buffer_size ), 0, m_mix_buffer_size );
 	{
 		std::lock_guard guard( m_actors_mutex );
 
